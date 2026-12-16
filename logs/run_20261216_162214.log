@@ -1,0 +1,225 @@
+G3;--------------------------------------
+gG3;EUDAMED MONITORING STARTED
+gG3;Execution date: 2026-12-16
+gG3;Project directory: C:/Users/Nicholas/OneDrive/Desktop/EUDAMED_surveil
+gG3;--------------------------------------
+gG3;All modules loaded.
+gG3;
+gG3;MODULE 01: DOWNLOAD
+gG3;Checking EUDAMED database...
+gG3;Downloading EUDAMED database...
+gG3;This may take some time.
+gG3;Download size: 1.75 GB
+gG3;EUDAMED download completed successfully.
+gG3;
+gG3;MODULE 02: PROCESS
+gG3;
+Vedhæfter pakke: ‘dplyr’
+
+gG3;De følgende objekter er maskerede fra ‘package:stats’:
+
+    filter, lag
+
+gG3;De følgende objekter er maskerede fra ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+gG3;Starting EUDAMED processing...
+gG3;using a custom handler function.
+gG3;Processed batch 1. Target records found: 867
+g Found 50000 records...G3;Processed batch 2. Target records found: 1705
+g Found 1e+05 records...G3;Processed batch 3. Target records found: 2306
+g Found 150000 records...G3;Processed batch 4. Target records found: 3004
+g Found 2e+05 records...G3;Processed batch 5. Target records found: 3662
+g Found 250000 records...G3;Processed batch 6. Target records found: 4364
+g Found 3e+05 records...G3;Processed batch 7. Target records found: 5009
+g Found 350000 records...G3;Processed batch 8. Target records found: 5722
+g Found 4e+05 records...G3;Processed batch 9. Target records found: 6406
+g Found 450000 records...G3;Processed batch 10. Target records found: 7122
+g Found 5e+05 records...G3;Processed batch 11. Target records found: 7849
+g Found 550000 records...G3;Processed batch 12. Target records found: 8529
+g Found 6e+05 records...G3;Processed batch 13. Target records found: 9201
+g Found 650000 records...G3;Processed batch 14. Target records found: 9948
+g Found 7e+05 records...G3;Processed batch 15. Target records found: 10649
+g Found 750000 records...G3;Processed batch 16. Target records found: 11335
+g Found 8e+05 records...G3;Processed batch 17. Target records found: 12077
+g Found 850000 records...G3;Processed batch 18. Target records found: 12814
+g Found 9e+05 records...G3;Processed batch 19. Target records found: 13581
+g Found 950000 records...G3;Processed batch 20. Target records found: 14237
+g Found 1e+06 records...G3;Processed batch 21. Target records found: 14883
+g Found 1050000 records...G3;Processed batch 22. Target records found: 15640
+g Found 1100000 records...G3;Processed batch 23. Target records found: 16295
+g Found 1150000 records...G3;Processed batch 24. Target records found: 17019
+g Found 1200000 records...G3;Processed batch 25. Target records found: 17757
+g Found 1250000 records...G3;Processed batch 26. Target records found: 18455
+g Found 1300000 records...G3;Processed batch 27. Target records found: 19228
+g Found 1350000 records...G3;Processed batch 28. Target records found: 20415
+g Found 1400000 records...G3;Processed batch 29. Target records found: 21093
+g Found 1450000 records...G3;Processed batch 30. Target records found: 21819
+g Found 1500000 records...G3;Processed batch 31. Target records found: 22573
+g Found 1550000 records...G3;Processed batch 32. Target records found: 23623
+g Found 1600000 records...G3;Processed batch 33. Target records found: 24630
+g Found 1650000 records...G3;Processed batch 34. Target records found: 25313
+g Found 1700000 records...G3;Processed batch 35. Target records found: 26074
+g Found 1750000 records...G3;Processed batch 36. Target records found: 26849
+g Found 1800000 records...G3;Processed batch 37. Target records found: 27369
+g Found 1850000 records...G3;Processed batch 38. Target records found: 27955
+g Found 1900000 records...G3;Processed batch 39. Target records found: 28360
+g Found 1950000 records...G3;Processed batch 40. Target records found: 28858
+g Found 2e+06 records...G3;Processed batch 41. Target records found: 29301
+g Found 2050000 records...G3;Processed batch 42. Target records found: 29947
+g Found 2100000 records...G3;Processed batch 43. Target records found: 30625
+g Found 2150000 records...G3;Processed batch 44. Target records found: 31308
+g Found 2200000 records...G3;Processed batch 45. Target records found: 32045
+g Found 2250000 records...G3;Processed batch 46. Target records found: 32815
+g Found 2300000 records...G3;Processed batch 47. Target records found: 33553
+g Found 2350000 records...G3;Processed batch 48. Target records found: 34288
+g Found 2400000 records...G3;Processed batch 49. Target records found: 35050
+g Found 2450000 records...G3;Processed batch 50. Target records found: 35752
+g Found 2500000 records...G3;Processed batch 51. Target records found: 36435
+g Found 2550000 records...G3;Processed batch 52. Target records found: 37106
+g Found 2600000 records...G3;Processed batch 53. Target records found: 37811
+g Found 2650000 records...G3;Processed batch 54. Target records found: 38543
+g Found 2700000 records...G3;Processed batch 55. Target records found: 39264
+g Found 2750000 records...G3;Processed batch 56. Target records found: 40000
+g Found 2800000 records...G3;Processed batch 57. Target records found: 40728
+g Found 2850000 records...G3;Processed batch 58. Target records found: 41396
+g Found 2900000 records...G3;Processed batch 59. Target records found: 42124
+g Found 2950000 records...G3;Processed batch 60. Target records found: 42804
+g Found 3e+06 records...G3;Processed batch 61. Target records found: 43487
+g Found 3050000 records...G3;Processed batch 62. Target records found: 44281
+g Found 3100000 records...G3;Processed batch 63. Target records found: 44982
+g Found 3150000 records...G3;Processed batch 64. Target records found: 45674
+g Found 3200000 records...G3;Processed batch 65. Target records found: 46386
+g Found 3250000 records...G3;Processed batch 66. Target records found: 47041
+g Found 3300000 records...G3;Processed batch 67. Target records found: 47775
+g Found 3350000 records...G3;Processed batch 68. Target records found: 48523
+g Found 3400000 records...G3;Processed batch 69. Target records found: 49115
+g Found 3450000 records...G3;Processed batch 70. Target records found: 49810
+g Found 3500000 records...G3;Processed batch 71. Target records found: 50437
+g Found 3550000 records...G3;Processed batch 72. Target records found: 51336
+g Found 3600000 records...G3;Processed batch 73. Target records found: 52086
+g Found 3650000 records...G3;Processed batch 74. Target records found: 52814
+g Found 3700000 records...G3;Processed batch 75. Target records found: 53626
+g Found 3750000 records...G3;Processed batch 76. Target records found: 54170
+g Found 3800000 records...G3;Processed batch 77. Target records found: 54958
+g Found 3850000 records...G3;Processed batch 78. Target records found: 55669
+g Found 3900000 records...G3;Processed batch 79. Target records found: 56477
+g Found 3950000 records...G3;Processed batch 80. Target records found: 57028
+g Found 4e+06 records...G3;Processed batch 81. Target records found: 57889
+g Found 4050000 records...G3;Processed batch 82. Target records found: 58628
+g Found 4100000 records...G3;Processed batch 83. Target records found: 59431
+g Found 4150000 records...G3;Processed batch 84. Target records found: 60108
+g Found 4200000 records...G3;Processed batch 85. Target records found: 60846
+g Found 4250000 records...G3;Processed batch 86. Target records found: 61511
+g Found 4300000 records...G3;Processed batch 87. Target records found: 62274
+g Found 4350000 records...G3;Processed batch 88. Target records found: 62877
+g Found 4400000 records...G3;Processed batch 89. Target records found: 63578
+g Found 4450000 records...G3;Processed batch 90. Target records found: 64302
+g Found 4500000 records...G3;Processed batch 91. Target records found: 64977
+g Found 4550000 records...G3;Processed batch 92. Target records found: 65649
+g Found 4600000 records...G3;Processed batch 93. Target records found: 66394
+g Found 4650000 records...G3;Processed batch 94. Target records found: 67098
+g Found 4700000 records...G3;Processed batch 95. Target records found: 67790
+g Found 4750000 records...G3;Processed batch 96. Target records found: 68537
+g Found 4800000 records...G3;Processed batch 97. Target records found: 69291
+g Found 4850000 records...G3;Processed batch 98. Target records found: 70026
+g Found 4900000 records...G3;Processed batch 99. Target records found: 70672
+g Found 4950000 records...G3;Processed batch 100. Target records found: 71444
+g Found 5e+06 records...G3;Processed batch 101. Target records found: 72147
+g Found 5050000 records...G3;Processed batch 102. Target records found: 72864
+g Found 5100000 records...G3;Processed batch 103. Target records found: 73569
+g Found 5150000 records...G3;Processed batch 104. Target records found: 74254
+g Found 5200000 records...G3;Processed batch 105. Target records found: 74948
+g Found 5250000 records...G3;Processed batch 106. Target records found: 75673
+g Found 5300000 records...G3;Processed batch 107. Target records found: 76369
+g Found 5350000 records...G3;Processed batch 108. Target records found: 77095
+g Found 5400000 records...G3;Processed batch 109. Target records found: 77798
+g Found 5450000 records...G3;Processed batch 110. Target records found: 78469
+g Found 5500000 records...G3;Processed batch 111. Target records found: 79173
+g Found 5550000 records...G3;Processed batch 112. Target records found: 79869
+g Found 5600000 records...G3;Processed batch 113. Target records found: 80594
+g Found 5650000 records...G3;Processed batch 114. Target records found: 81317
+g Found 5700000 records...G3;Processed batch 115. Target records found: 82023
+g Found 5750000 records...G3;Processed batch 116. Target records found: 82727
+g Found 5800000 records...G3;Processed batch 117. Target records found: 83427
+g Found 5850000 records...G3;Processed batch 118. Target records found: 84151
+g Found 5900000 records...G3;Processed batch 119. Target records found: 84872
+g Found 5950000 records...G3;Processed batch 120. Target records found: 85587
+g Found 6e+06 records...G3;Processed batch 121. Target records found: 86326
+g Found 6050000 records...G3;Processed batch 122. Target records found: 87041
+g Found 6100000 records...G3;Processed batch 123. Target records found: 87760
+g Found 6150000 records...G3;Processed batch 124. Target records found: 88457
+g Found 6200000 records...G3;Processed batch 125. Target records found: 89140
+g Found 6250000 records...G3;Processed batch 126. Target records found: 89846
+g Found 6300000 records...G3;Processed batch 127. Target records found: 90605
+g Found 6350000 records...G3;Processed batch 128. Target records found: 91302
+g Found 6400000 records...G3;Processed batch 129. Target records found: 92072
+g Found 6450000 records...G3;Processed batch 130. Target records found: 92793
+g Found 6500000 records...G3;Processed batch 131. Target records found: 93522
+g Found 6550000 records...G3;Processed batch 132. Target records found: 94262
+g Found 6600000 records...G3;Processed batch 133. Target records found: 95035
+g Found 6650000 records...G3;Processed batch 134. Target records found: 95771
+g Found 6700000 records...G3;Processed batch 135. Target records found: 96502
+g Found 6750000 records...G3;Processed batch 136. Target records found: 97204
+g Found 6800000 records...G3;Processed batch 137. Target records found: 97956
+g Found 6850000 records...G3;Processed batch 138. Target records found: 98709
+g Found 6900000 records...G3;Processed batch 139. Target records found: 99437
+g Found 6950000 records...G3;Processed batch 140. Target records found: 100150
+g Found 7e+06 records...G3;Processed batch 141. Target records found: 100874
+g Found 7050000 records...G3;Processed batch 142. Target records found: 101602
+g Found 7100000 records...G3;Processed batch 143. Target records found: 102322
+g Found 7150000 records...G3;Processed batch 144. Target records found: 103040
+g Found 7200000 records...G3;Processed batch 145. Target records found: 103777
+g Found 7250000 records...G3;Processed batch 146. Target records found: 104528
+g Found 7300000 records...G3;Processed batch 147. Target records found: 105236
+g Found 7350000 records...G3;Processed batch 148. Target records found: 105902
+g Found 7400000 records...G3;Processed batch 149. Target records found: 106627
+g Found 7450000 records...G3;Processed batch 150. Target records found: 107347
+g Found 7500000 records...G3;Processed batch 151. Target records found: 108057
+g Found 7550000 records...G3;Processed batch 152. Target records found: 108793
+g Found 7600000 records...G3;Processed batch 153. Target records found: 109548
+g Found 7650000 records...G3;Processed batch 154. Target records found: 110265
+g Found 7700000 records...G3;Processed batch 155. Target records found: 110926
+g Found 7750000 records...G3;Processed batch 156. Target records found: 111611
+g Found 7800000 records...G3;Processed batch 157. Target records found: 112327
+g Found 7850000 records...G3;Processed batch 158. Target records found: 113057
+g Found 7900000 records...G3;Processed batch 159. Target records found: 113693
+g Found 7950000 records...G3;Processed batch 160. Target records found: 114397
+g Found 8e+06 records...G3;Processed batch 161. Target records found: 115195
+g Found 8050000 records...G3;Processed batch 162. Target records found: 115940
+g Found 8100000 records...G3;Processed batch 163. Target records found: 116616
+g Found 8150000 records...G3;Processed batch 164. Target records found: 117330
+g Found 8200000 records...G3;Processed batch 165. Target records found: 117999
+g Found 8250000 records...G3;Processed batch 166. Target records found: 118715
+g Found 8300000 records...G3;Processed batch 167. Target records found: 119430
+g Found 8350000 records...G3;Processed batch 168. Target records found: 119828
+g Found 8378199 records...G3;Processing completed.
+gG3;Records retained: 119828
+gG3;Saved to: C:/Users/Nicholas/OneDrive/Desktop/EUDAMED_surveil/data/snapshots/class3_snapshot_20261216.rds
+gG3;
+gG3;MODULE 03: COMPARE
+gG3;Starting EUDAMED comparison...
+gG3;Loading historical identifiers...
+g    run_date               status current_basic_udi_families current_udi_di_records new_basic_udi_families new_udi_di new_udi_in_new_families new_udi_in_existing_families
+1 2026-12-16 COMPARISON_COMPLETED                       3545                 119732                      0          0                       0                            0
+  registration_version_changes
+1                            0
+G3;EUDAMED comparison completed.
+gG3;
+gG3;MODULE 04: REPORT
+gG3;Creating EUDAMED Excel report...
+gG3;Excel report created successfully.
+gG3;Saved to: C:/Users/Nicholas/OneDrive/Desktop/EUDAMED_surveil/output/EUDAMED_report_2026_12_16.xlsx
+gG3;Historical database successfully updated.
+gG3;
+gG3;--------------------------------------
+gG3;EUDAMED MONITORING COMPLETED
+gG3;--------------------------------------
+gG3;Snapshot: C:/Users/Nicholas/OneDrive/Desktop/EUDAMED_surveil/data/snapshots/class3_snapshot_20261216.rds
+gG3;Excel report: C:/Users/Nicholas/OneDrive/Desktop/EUDAMED_surveil/output/EUDAMED_report_2026_12_16.xlsx
+gG3;Log file: C:/Users/Nicholas/OneDrive/Desktop/EUDAMED_surveil/logs/run_20261216_162214.log
+g    run_date               status current_basic_udi_families current_udi_di_records new_basic_udi_families new_udi_di new_udi_in_new_families new_udi_in_existing_families
+1 2026-12-16 COMPARISON_COMPLETED                       3545                 119732                      0          0                       0                            0
+  registration_version_changes
+1                            0
