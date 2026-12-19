@@ -9,6 +9,7 @@ download_eudamed <- function(
     timeout_seconds = 7200
 ) {
   
+  
   library(httr2)
   library(jsonlite)
   
@@ -67,6 +68,7 @@ download_eudamed <- function(
   message("Downloading EUDAMED database...")
   message("This may take some time.")
   
+  # Download full EUDAMED database
   req <- request(eudamed_url) |>
     req_url_query(
       format = extraction_settings$format,
@@ -83,6 +85,7 @@ download_eudamed <- function(
     path = temp_file
   )
   
+  # Check if download is succesfull
   status <- resp_status(response)
   
   if (status != 200) {
