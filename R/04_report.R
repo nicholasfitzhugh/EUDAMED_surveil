@@ -60,7 +60,14 @@ create_eudamed_report <- function(
     "MF_SRN",
     "device_names",
     "trade_names",
-    "first_observed_date"
+    "EMDN_CATEGORY",
+    "EMDN_GROUP",
+    "EMDN_DESCRIPTION",
+    "EMDN_CODES",
+    "EMDN_RELEASE",
+    "first_observed_date",
+    "EMDN_UNMATCHED_CODES",
+    "EMDN_MATCH_STATUS"
   )
   
   new_basic <- new_basic |>
@@ -77,6 +84,15 @@ create_eudamed_report <- function(
     "DEVICE_MODEL",
     "MEDICAL_PURPOSE",
     "NOMENCLATURE_CODE",
+    "EMDN_CATEGORY_CODE",
+    "EMDN_CATEGORY",
+    "EMDN_GROUP_CODE",
+    "EMDN_GROUP",
+    "EMDN_DESCRIPTION",
+    "EMDN_LEVEL",
+    "EMDN_TERMINAL",
+    "EMDN_MATCH_STATUS",
+    "EMDN_RELEASE",
     "MF_NAME",
     "MF_SRN",
     "UDI_DI_DATA_ULID",
@@ -95,7 +111,13 @@ create_eudamed_report <- function(
     "DEVICE_STATUS_TYPE_ID",
     "STATUS_ID",
     "AR_NAME",
-    "AR_SRN"
+    "AR_SRN",
+    "EMDN_MATCHED_CODES",
+    "EMDN_UNMATCHED_CODES",
+    "EMDN_N_CODES",
+    "EMDN_N_MATCHED",
+    "EMDN_N_UNMATCHED",
+    "EMDN_MATCH_STATUS"
   )
   
   new_udi <- new_udi |>
@@ -118,7 +140,15 @@ create_eudamed_report <- function(
     "n_export_records",
     "versions_in_export",
     "DEVICE_STATUS_TYPE_ID",
-    "STATUS_ID"
+    "STATUS_ID",
+    "NOMENCLATURE_CODE",
+    "EMDN_CATEGORY",
+    "EMDN_GROUP",
+    "EMDN_DESCRIPTION",
+    "EMDN_MATCH_STATUS",
+    "EMDN_MATCHED_CODES",
+    "EMDN_UNMATCHED_CODES",
+    "EMDN_MATCH_STATUS"
   )
   
   version_changes <- version_changes |>
@@ -357,7 +387,11 @@ create_eudamed_report <- function(
           "MEDICAL_PURPOSE",
           "MF_NAME",
           "device_names",
-          "trade_names"
+          "trade_names",
+          "EMDN_DESCRIPTION",
+          "EMDN_CATEGORY",
+          "EMDN_GROUP",
+          "EMDN_UNMATCHED_CODES"
         ),
         names(data)
       )

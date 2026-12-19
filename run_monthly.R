@@ -76,6 +76,9 @@ run_monthly <- function() {
   
   log_file <- file.path(
     paths$logs,
+    
+    
+    
     paste0("run_", timestamp, ".log")
   )
   
@@ -283,7 +286,9 @@ run_monthly <- function() {
   class3_snapshot <- process_eudamed(
     input_file = raw_file,
     output_file = snapshot_file,
-    pagesize = extraction_settings$pagesize
+    pagesize = extraction_settings$pagesize,
+    emdn_file = emdn_reference_file,
+    emdn_release_label = "2026"
   )
   
   

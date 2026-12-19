@@ -11,6 +11,12 @@ project_dir <- normalizePath(
   winslash = "/"
 )
 
+
+
+
+
+emdn_release <- "2026"
+
 # API endpoint
 eudamed_url <- paste0(
   "https://api.datalake.sante.service.ec.europa.eu",
@@ -37,7 +43,19 @@ paths <- list(
   snapshots = file.path(project_dir, "data", "snapshots"),
   historical = file.path(project_dir, "data", "historical"),
   output = file.path(project_dir, "output"),
-  logs = file.path(project_dir, "logs")
+  logs = file.path(project_dir, "logs"),
+  reference = file.path(
+    project_dir,
+    "data",
+    "reference"
+  )
+)
+
+
+# EMDN reference configuration
+emdn_reference_file <- file.path(
+  paths$reference,
+  "EMDN.xlsx"
 )
 
 # Create directories if necessary

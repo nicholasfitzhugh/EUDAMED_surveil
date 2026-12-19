@@ -207,6 +207,7 @@ compare_eudamed <- function(
     paste(x, collapse = " | ")
   }
   
+  
   current_basic <- current_udi |>
     group_by(BASIC_UDI_DATA_ULID) |>
     summarise(
@@ -223,8 +224,24 @@ compare_eudamed <- function(
       
       trade_names = collapse_values(TRADE_NAME),
       
+      # EMDN enrichment
+      EMDN_CATEGORY = collapse_values(EMDN_CATEGORY),
+      
+      EMDN_GROUP = collapse_values(EMDN_GROUP),
+      
+      EMDN_DESCRIPTION = collapse_values(EMDN_DESCRIPTION),
+      
+      EMDN_CODES = collapse_values(EMDN_MATCHED_CODES),
+      
+      EMDN_UNMATCHED_CODES = collapse_values(EMDN_UNMATCHED_CODES),
+      
+      EMDN_MATCH_STATUS = collapse_values(EMDN_MATCH_STATUS),
+      
+      EMDN_RELEASE = collapse_values(EMDN_RELEASE),
+      
       .groups = "drop"
     )
+  
   
   
   # ----------------------------------------
