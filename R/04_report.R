@@ -6,7 +6,8 @@
 create_eudamed_report <- function(
     comparison,
     output_dir,
-    run_date = Sys.Date()
+    run_date = Sys.Date(),
+    output_file = NULL
 ) {
   
   library(openxlsx)
@@ -842,22 +843,35 @@ create_eudamed_report <- function(
   )
   
   
-  
   # ----------------------------------------
   # 9. SAVE EXCEL WORKBOOK
   # ----------------------------------------
   
-  date_tag <- format(run_date, "%Y_%m_%d")
+  # If no explicit filename is supplied,
+  # retain the previous date-based behaviour.
   
-  output_file <- file.path(
-    output_dir,
-    paste0(
-      "EUDAMED_report_",
-      date_tag,
-      ".xlsx"
+  if (is.null(output_file)) {
+    
+    date_tag <- format(run_date, "%Y_%m_%d")
+    
+    output_file <- file.path(
+      output_dir,
+      paste0(
+        "EUDAMED_report_",
+        date_tag,
+        ".xlsx"
+      )
     )
+  }
+  
+  # Ensure destination directory exists
+  dir.create(
+    dirname(output_file),
+    recursive = TRUE,
+    showWarnings = FALSE
   )
   
+  # Save workbook
   saveWorkbook(
     wb,
     output_file,

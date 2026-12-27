@@ -37,28 +37,76 @@ device_filters <- list(
   device_criterion = "STANDARD"
 )
 
-# Directory structure
+
+# ==========================================
+# PROJECT PATHS
+# ==========================================
+
 paths <- list(
-  raw = file.path(project_dir, "data", "raw"),
-  snapshots = file.path(project_dir, "data", "snapshots"),
-  historical = file.path(project_dir, "data", "historical"),
-  output = file.path(project_dir, "output"),
-  logs = file.path(project_dir, "logs"),
+  
+  # Raw EUDAMED downloads
+  raw = file.path(
+    project_dir, "data", "raw"
+  ),
+  
+  # Main snapshot directory (parent)
+  snapshots = file.path(
+    project_dir, "data", "snapshots"
+  ),
+  
+  # Current processed snapshot
+  snapshot_current = file.path(
+    project_dir, "data", "snapshots", "current"
+  ),
+  
+  # Monthly snapshot archive
+  snapshot_archive = file.path(
+    project_dir, "data", "snapshots", "archive"
+  ),
+  
+  # Permanent baseline snapshot
+  snapshot_baseline = file.path(
+    project_dir, "data", "snapshots", "baseline"
+  ),
+  
+  # Historical identifiers
+  historical = file.path(
+    project_dir, "data", "historical"
+  ),
+  
+  # Temporary processing files
+  staging = file.path(
+    project_dir, "data", "staging"
+  ),
+  
+  # Current Excel report
+  output = file.path(
+    project_dir, "output"
+  ),
+  
+  # Archived Excel reports
+  report_archive = file.path(
+    project_dir, "output", "archive"
+  ),
+  
+  # Temporary Excel reports
+  report_staging = file.path(
+    project_dir, "output", "staging"
+  ),
+  
+  # Logs
+  logs = file.path(
+    project_dir, "logs"
+  ),
+  
+  # EMDN reference
   reference = file.path(
-    project_dir,
-    "data",
-    "reference"
+    project_dir, "data", "reference"
   )
 )
 
 
-# EMDN reference configuration
-emdn_reference_file <- file.path(
-  paths$reference,
-  "EMDN.xlsx"
-)
-
-# Create directories if necessary
+# Create all directories
 invisible(
   lapply(
     paths,
@@ -68,6 +116,34 @@ invisible(
   )
 )
 
+
+# ==========================================
+# RETENTION SETTINGS
+# ==========================================
+
+retention_settings <- list(
+  
+  # Keep 24 calendar months of snapshots
+  snapshot_months = 24L,
+  
+  # Keep the original baseline permanently
+  keep_baseline_snapshot = TRUE,
+  
+  # Keep only the latest successfully
+  # processed raw EUDAMED download
+  keep_only_latest_raw = TRUE,
+  
+  # Keep all archived Excel reports
+  keep_all_reports = TRUE
+)
+
+
+
+# EMDN reference configuration
+emdn_reference_file <- file.path(
+  paths$reference,
+  "EMDN.xlsx"
+)
 
 # Download settings
 download_settings <- list(

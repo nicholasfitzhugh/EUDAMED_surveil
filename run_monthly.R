@@ -62,8 +62,6 @@ run_monthly <- function() {
   
   run_date <- Sys.Date()
   
-  date_tag <- format(run_date, "%Y%m%d")
-  
   timestamp <- format(
     Sys.time(),
     "%Y%m%d_%H%M%S"
@@ -146,7 +144,8 @@ run_monthly <- function() {
   # ----------------------------------------
   # 3C. LOAD MODULES
   # ----------------------------------------
-  
+
+  source("R/00_file_management.R")
   source("R/01_download.R")
   source("R/02_process.R")
   source("R/03_compare.R")
@@ -155,31 +154,70 @@ run_monthly <- function() {
   message("All modules loaded.")
   
   
+  
   # ----------------------------------------
   # 3D. DEFINE FILE LOCATIONS
   # ----------------------------------------
   
+  run_tag <- format(Sys.time(), "%Y%m%d_%H%M%S")
+  
+  date_tag <- format(run_date, "%Y%m%d")
+  
+  month_tag <- format(run_date, "%Y_%m")
+  
+  
+  # Raw EUDAMED download
   raw_file <- file.path(
     paths$raw,
     paste0("eudamed_udi_", date_tag, ".gz")
   )
   
-  snapshot_file <- file.path(
-    paths$snapshots,
-    paste0("class3_snapshot_", date_tag, ".rds")
+  
+  # Temporary files
+  staged_snapshot_file <- file.path(
+    paths$staging,
+    paste0("class3_snapshot_", run_tag, ".rds")
+  )
+  
+  staged_report_file <- file.path(
+    paths$report_staging,
+    paste0("EUDAMED_report_", run_tag, ".xlsx")
+  )
+  
+  
+  # Current snapshot
+  current_snapshot_file <- file.path(
+    paths$snapshot_current,
+    "class3_snapshot_current.rds"
+  )
+  
+  
+  # Monthly snapshot archive
+  monthly_snapshot_file <- file.path(
+    paths$snapshot_archive,
+    paste0("class3_snapshot_", month_tag, ".rds")
+  )
+  
+  
+  # Permanent baseline
+  baseline_snapshot_file <- file.path(
+    paths$snapshot_baseline,
+    "class3_snapshot_baseline.rds"
+  )
+  
+  
+  # Current Excel report
+  current_report_file <- file.path(
+    paths$output,
+    "EUDAMED_report.xlsx"
   )
   
   
   # ----------------------------------------
-  # 4. BACK UP HISTORICAL DATABASE
+  # 4. BACK UP DATABASES AND PUBLISHED FILES
   # ----------------------------------------
   
-  # Module 03 updates history before Module 04
-  # generates the report.
-  #
-  # We therefore back up the history so that
-  # a failed report can be rolled back safely.
-  
+  # Historical identifier databases
   history_files <- file.path(
     paths$historical,
     c(
@@ -190,6 +228,7 @@ run_monthly <- function() {
   
   history_existed <- file.exists(history_files)
   
+  # Create backup directory
   backup_dir <- tempfile(
     pattern = "history_backup_",
     tmpdir = paths$logs
@@ -200,6 +239,7 @@ run_monthly <- function() {
     recursive = TRUE
   )
   
+  # Back up historical databases
   if (any(history_existed)) {
     
     backup_success <- file.copy(
@@ -213,8 +253,56 @@ run_monthly <- function() {
     }
   }
   
+  
+  # ----------------------------------------
+  # BACK UP PUBLISHED FILES
+  # ----------------------------------------
+  
+  published_targets <- c(
+    current_snapshot_file,
+    monthly_snapshot_file,
+    baseline_snapshot_file,
+    current_report_file
+  )
+  
+  published_existed <- file.exists(published_targets)
+  
+  published_backup_dir <- file.path(
+    backup_dir,
+    "published"
+  )
+  
+  dir.create(
+    published_backup_dir,
+    recursive = TRUE
+  )
+  
+  if (any(published_existed)) {
+    
+    backup_success <- file.copy(
+      published_targets[published_existed],
+      published_backup_dir,
+      overwrite = TRUE
+    )
+    
+    if (!all(backup_success)) {
+      stop("Could not back up published files.")
+    }
+  }
+  
+  
+  # ----------------------------------------
+  # TRACK EXECUTION STATUS
+  # ----------------------------------------
+  
   comparison_started <- FALSE
   history_committed <- FALSE
+  report_archive_file <- NULL
+  
+  
+  # ----------------------------------------
+  # RESTORE HISTORICAL DATABASES
+  # ----------------------------------------
   
   restore_history <- function() {
     
@@ -244,23 +332,72 @@ run_monthly <- function() {
     }
   }
   
-  # Roll back history if a later stage fails.
+  
+  # ----------------------------------------
+  # ROLLBACK IF EXECUTION FAILS
+  # ----------------------------------------
+  
   on.exit({
     
-    if (
-      comparison_started &&
-      !history_committed
-    ) {
+    if (comparison_started && !history_committed) {
+      
+      message("Rolling back failed execution.")
+      
+      # Restore historical databases
       restore_history()
+      
+      # Restore previously published files
+      for (i in seq_along(published_targets)) {
+        
+        target <- published_targets[i]
+        
+        if (published_existed[i]) {
+          
+          backup_file <- file.path(
+            published_backup_dir,
+            basename(target)
+          )
+          
+          if (file.exists(backup_file)) {
+            
+            file.copy(
+              backup_file,
+              target,
+              overwrite = TRUE
+            )
+            
+          } else {
+            
+            warning(
+              "Backup missing for: ",
+              target
+            )
+          }
+          
+        } else {
+          
+          if (file.exists(target)) {
+            unlink(target)
+          }
+        }
+      }
+      
+      # Remove incomplete report archive
+      if (
+        !is.null(report_archive_file) &&
+        file.exists(report_archive_file)
+      ) {
+        unlink(report_archive_file)
+      }
     }
     
+    # Remove temporary backup directory
     unlink(
       backup_dir,
       recursive = TRUE
     )
     
   }, add = TRUE)
-  
   
   # ----------------------------------------
   # 5. DOWNLOAD EUDAMED
@@ -285,12 +422,11 @@ run_monthly <- function() {
   
   class3_snapshot <- process_eudamed(
     input_file = raw_file,
-    output_file = snapshot_file,
+    output_file = staged_snapshot_file,
     pagesize = extraction_settings$pagesize,
     emdn_file = emdn_reference_file,
-    emdn_release_label = "2026"
+    emdn_release_label = emdn_release
   )
-  
   
   # ----------------------------------------
   # 7. COMPARE WITH HISTORICAL DATABASE
@@ -302,56 +438,206 @@ run_monthly <- function() {
   comparison_started <- TRUE
   
   comparison <- compare_eudamed(
-    snapshot_file = snapshot_file,
+    snapshot_file = staged_snapshot_file,
     history_dir = paths$historical,
-    output_dir = paths$output,
+    output_dir = paths$staging,
     run_date = run_date
   )
   
-  
   # ----------------------------------------
-  # 8. GENERATE EXCEL REPORT
+  # 8. VALIDATE GENERATED FILES
   # ----------------------------------------
   
   message("")
-  message("MODULE 04: REPORT")
+  message("VALIDATING OUTPUTS")
   
   report_file <- create_eudamed_report(
     comparison = comparison,
+    output_dir = paths$report_staging,
+    run_date = run_date,
+    output_file = staged_report_file
+  )
+  
+  validate_eudamed_report(staged_report_file)
+  
+  if (
+    !file.exists(staged_snapshot_file) ||
+    is.na(file.info(staged_snapshot_file)$size) ||
+    file.info(staged_snapshot_file)$size <= 0
+  ) {
+    stop("Staged snapshot is missing or empty.")
+  }
+  
+  snapshot_test <- readRDS(staged_snapshot_file)
+  
+  if (nrow(snapshot_test) == 0) {
+    stop("Staged snapshot contains no records.")
+  }
+  
+  rm(snapshot_test)
+  
+  message("Output validation passed.")
+  
+  
+  # ----------------------------------------
+  # 9. MIGRATE EXISTING FILES
+  # ----------------------------------------
+  
+  message("")
+  message("MIGRATING EXISTING FILES")
+  
+  # Preserve previous date-based snapshots
+  migrate_legacy_snapshots(
+    snapshot_root = paths$snapshots,
+    archive_dir = paths$snapshot_archive,
+    baseline_file = baseline_snapshot_file,
+    fallback_snapshot = staged_snapshot_file
+  )
+  
+  # Preserve previous date-based reports
+  migrate_legacy_reports(
     output_dir = paths$output,
-    run_date = run_date
+    archive_dir = paths$report_archive
   )
   
   
   # ----------------------------------------
-  # 9. COMMIT HISTORICAL DATABASE
+  # 10. PUBLISH MONTHLY SNAPSHOT
   # ----------------------------------------
   
-  # The comparison and report have both
-  # completed successfully.
+  message("")
+  message("PUBLISHING SNAPSHOTS")
   
-  history_committed <- TRUE
+  # Update monthly archive
+  publish_file_safely(
+    source_file = staged_snapshot_file,
+    destination_file = monthly_snapshot_file
+  )
   
-  message("Historical database successfully updated.")
+  # Update current snapshot
+  publish_file_safely(
+    source_file = staged_snapshot_file,
+    destination_file = current_snapshot_file
+  )
   
-  
-  # ----------------------------------------
-  # 10. OPTIONAL RAW FILE CLEANUP
-  # ----------------------------------------
-  
-  if (!download_settings$keep_raw_files) {
-    
-    if (file.exists(raw_file)) {
-      
-      unlink(raw_file)
-      
-      message("Raw download removed.")
-    }
+  # Verify published snapshots
+  if (!file.exists(monthly_snapshot_file) ||
+      !file.exists(current_snapshot_file)) {
+    stop("Snapshot publishing failed.")
   }
   
   
   # ----------------------------------------
-  # 11. EXECUTION SUMMARY
+  # 11. ARCHIVE AND PUBLISH EXCEL REPORT
+  # ----------------------------------------
+  
+  message("")
+  message("PUBLISHING EXCEL REPORT")
+  
+  # If a current report exists, prepare archive path
+  if (file.exists(current_report_file)) {
+    
+    report_archive_file <- make_unique_archive_path(
+      directory = paths$report_archive,
+      stem = "EUDAMED_report",
+      timestamp = run_tag,
+      extension = "xlsx"
+    )
+  }
+  
+  # Publish the new report and archive previous report
+  publish_file_safely(
+    source_file = staged_report_file,
+    destination_file = current_report_file,
+    archive_file = report_archive_file
+  )
+  
+  # Validate the published report
+  validate_eudamed_report(
+    current_report_file
+  )
+  
+  
+  # ----------------------------------------
+  # 12. COMMIT HISTORICAL DATABASE
+  # ----------------------------------------
+  
+  # Only commit after successful report and
+  # snapshot publication.
+  
+  history_committed <- TRUE
+  
+  message("Historical database successfully committed.")
+  
+  
+  # ----------------------------------------
+  # 13. APPLY RETENTION POLICIES
+  # ----------------------------------------
+  
+  message("")
+  message("APPLYING RETENTION POLICIES")
+  
+  # Keep 24 months of filtered snapshots
+  tryCatch(
+    prune_snapshot_archive(
+      archive_dir = paths$snapshot_archive,
+      run_date = run_date,
+      retention_months =
+        retention_settings$snapshot_months
+    ),
+    error = function(e) {
+      warning(
+        "Snapshot cleanup failed: ",
+        e$message
+      )
+    }
+  )
+  
+  # Keep only latest raw EUDAMED download
+  if (isTRUE(retention_settings$keep_only_latest_raw)) {
+    
+    tryCatch(
+      prune_raw_downloads(
+        raw_dir = paths$raw,
+        keep_file = raw_file
+      ),
+      error = function(e) {
+        warning(
+          "Raw file cleanup failed: ",
+          e$message
+        )
+      }
+    )
+  }
+  
+  
+  # ----------------------------------------
+  # 14. CLEAN TEMPORARY FILES
+  # ----------------------------------------
+  
+  # Remove staged snapshot and report
+  unlink(staged_snapshot_file)
+  unlink(staged_report_file)
+  
+  # Remove intermediate CSV exports created
+  # by Module 03 for this execution.
+  comparison_csvs <- list.files(
+    paths$staging,
+    pattern = paste0(
+      "^(new_basic_udi|new_udi_di|updated_udi_di|comparison_summary)_",
+      date_tag,
+      "\\.csv$"
+    ),
+    full.names = TRUE
+  )
+  
+  if (length(comparison_csvs) > 0) {
+    unlink(comparison_csvs)
+  }
+  
+  
+  # ----------------------------------------
+  # 15. EXECUTION SUMMARY
   # ----------------------------------------
   
   message("")
@@ -359,8 +645,10 @@ run_monthly <- function() {
   message("EUDAMED MONITORING COMPLETED")
   message("--------------------------------------")
   
-  message("Snapshot: ", snapshot_file)
-  message("Excel report: ", report_file)
+  message("Current report: ", current_report_file)
+  message("Current snapshot: ", current_snapshot_file)
+  message("Monthly snapshot: ", monthly_snapshot_file)
+  message("Baseline snapshot: ", baseline_snapshot_file)
   message("Log file: ", log_file)
   
   print(comparison$summary)
@@ -369,8 +657,10 @@ run_monthly <- function() {
     invisible(
       list(
         comparison = comparison,
-        report_file = report_file,
-        snapshot_file = snapshot_file,
+        report_file = current_report_file,
+        snapshot_file = current_snapshot_file,
+        monthly_snapshot_file = monthly_snapshot_file,
+        baseline_snapshot_file = baseline_snapshot_file,
         log_file = log_file
       )
     )
