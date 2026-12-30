@@ -50,3 +50,7 @@ rsconnect/
 data/raw/eudamed_udi_20261219.gz
 /data/snapshots
 /data/raw
+/logs
+/output/archive
+/output
+/output
